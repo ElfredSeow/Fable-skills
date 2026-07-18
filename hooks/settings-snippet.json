@@ -1,0 +1,15 @@
+{
+  "$comment": "Merge the 'hooks' key into your project's .claude/settings.json (or ~/.claude/settings.json for global use). UserPromptSubmit stdout is injected as context on EVERY prompt submission — this is the harness-supported mechanism for governor re-injection. Note: Claude Code hooks fire on events (prompt submit, tool use, stop), not at token intervals; a literal 'every 20k tokens' trigger does not exist, and per-prompt injection is the closest supported equivalent (it also survives context compaction, which a one-time instruction does not). Windows command shown; POSIX variant: cat \"$CLAUDE_PROJECT_DIR/hooks/governor.txt\"",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "type \"%CLAUDE_PROJECT_DIR%\\hooks\\governor.txt\""
+          }
+        ]
+      }
+    ]
+  }
+}
